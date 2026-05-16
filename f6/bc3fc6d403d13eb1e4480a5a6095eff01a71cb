@@ -1,0 +1,19 @@
+index.html
+  s_73311348d52222::t_8c2f24bbbd622c 407
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.8",
+  "base_commit_sha": "f6bc3fc6d403d13eb1e4480a5a6095eff01a71cb",
+  "prompts": {},
+  "sessions": {
+    "s_73311348d52222": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c7861930-fcbb-41dd-b02d-c26d60a3296d",
+        "model": "claude-opus-4-7"
+      },
+      "human_author": "jkotze <jacques.kotze@gmail.com>"
+    }
+  }
+}
