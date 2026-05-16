@@ -4,29 +4,34 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Jared Crooks — links, contact, Open Athena, and Arthur Labs." />
-  <meta name="theme-color" content="#F4F2EB" />
+  <meta name="theme-color" content="#0D1B2A" />
   <meta property="og:title" content="Jared Crooks" />
   <meta property="og:description" content="Links, contact, Open Athena, and Arthur Labs." />
   <meta property="og:image" content="jared_crooks.jpeg" />
   <meta property="og:type" content="website" />
   <title>Jared Crooks</title>
-  <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin />
-  <link href="https://fonts.cdnfonts.com/css/open-sauce-sans" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" href="jared_crooks.jpeg" />
   <style>
     :root {
-      color-scheme: light;
-      --bg: #F4F2EB;
-      --surface: #FFFFFF;
-      --ink: #000000;
-      --muted: #737373;
-      --line: rgba(0, 0, 0, 0.1);
-      --line-hi: rgba(0, 0, 0, 0.22);
-      --accent: #B4E833;
-      --accent-ink: #000000;
+      color-scheme: dark;
+      --bg: #0D1B2A;
+      --surface: #132438;
+      --surface-2: #1B2D45;
+      --ink: #EDE9E3;
+      --muted: #A8B8CC;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-hi: rgba(255, 255, 255, 0.18);
+      --accent: #C4A265;
+      --accent-hi: #d4b478;
+      --accent-ink: #0D1B2A;
+      --warm-glow: rgba(196, 162, 101, 0.18);
+      --warm-dim: rgba(196, 162, 101, 0.10);
       --radius: 14px;
-      --font-display: "Open Sauce Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
-      --font-body: "Helvetica Neue", Helvetica, "Open Sauce Sans", Arial, sans-serif;
+      --font-display: "Cormorant Garamond", "Georgia", serif;
+      --font-body: "DM Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -46,8 +51,8 @@
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(ellipse 60% 50% at 85% 0%, rgba(180, 232, 51, 0.18), transparent 60%),
-        radial-gradient(ellipse 55% 45% at 10% 100%, rgba(180, 232, 51, 0.08), transparent 65%);
+        radial-gradient(ellipse 60% 50% at 85% 0%, rgba(196, 162, 101, 0.14), transparent 60%),
+        radial-gradient(ellipse 55% 45% at 10% 100%, rgba(196, 162, 101, 0.07), transparent 65%);
       z-index: -1;
       pointer-events: none;
     }
@@ -63,7 +68,7 @@
       border: 1px solid var(--line);
       border-radius: 24px;
       padding: 32px 24px 28px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
     }
 
     .hero { text-align: center; }
@@ -75,45 +80,57 @@
       display: block;
       margin: 0 auto 18px;
       border: 1px solid var(--line);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), 0 0 0 6px rgba(180, 232, 51, 0.28);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 0 6px var(--warm-glow);
       object-fit: cover;
     }
 
     h1 {
       font-family: var(--font-display);
-      font-size: 30px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-      text-transform: uppercase;
+      font-size: 40px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+    h1 .h1-last { color: var(--accent); }
+
+    .hero-line {
+      width: 50px;
+      height: 1px;
+      background: var(--accent);
+      margin: 14px auto 16px;
     }
 
     .tag {
       color: var(--muted);
       font-size: 14.5px;
-      line-height: 1.5;
+      line-height: 1.55;
       max-width: 360px;
       margin: 0 auto;
+      font-weight: 300;
+      letter-spacing: 0.01em;
     }
 
     .brand-chip {
       display: none;
       align-items: center;
       gap: 6px;
-      margin: 10px auto 0;
-      padding: 4px 12px;
-      background: var(--bg);
+      margin: 14px auto 0;
+      padding: 5px 14px;
+      background: var(--warm-dim);
       border: 1px solid var(--line);
       border-radius: 999px;
-      font-size: 12px;
-      color: var(--muted);
+      font-size: 11px;
+      color: var(--accent);
       width: fit-content;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
     }
     .mode-business .brand-chip { display: inline-flex; }
 
     .tabs {
       display: flex;
-      background: var(--bg);
+      background: rgba(0, 0, 0, 0.25);
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: 4px;
@@ -122,21 +139,22 @@
     .tab {
       flex: 1;
       padding: 9px 12px;
-      font-size: 13.5px;
-      font-weight: 600;
+      font-size: 11.5px;
+      font-weight: 500;
       color: var(--muted);
       background: none;
       border: none;
       border-radius: 8px;
       cursor: pointer;
       font-family: inherit;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       transition: color 0.2s, background 0.2s;
     }
     .tab[aria-selected="true"] {
       color: var(--ink);
-      background: var(--surface);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      background: var(--surface-2);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
     }
 
     .section { display: none; }
@@ -149,35 +167,37 @@
       align-items: center;
       gap: 12px;
       padding: 14px 16px;
-      background: var(--surface);
+      background: var(--surface-2);
       border: 1px solid var(--line);
       border-radius: var(--radius);
       color: var(--ink);
       text-decoration: none;
-      font-size: 15px;
-      font-weight: 500;
+      font-size: 14.5px;
+      font-weight: 400;
+      letter-spacing: 0.01em;
       transition: background 0.15s, transform 0.15s, border-color 0.15s;
     }
     .link:hover {
-      background: var(--bg);
+      background: #213855;
       border-color: var(--line-hi);
       transform: translateY(-1px);
     }
-    .link .ico { width: 20px; height: 20px; flex-shrink: 0; }
+    .link .ico { width: 20px; height: 20px; flex-shrink: 0; color: var(--accent); }
     .link .label { flex: 1; }
-    .link .arrow { opacity: 0.45; transition: opacity 0.15s, transform 0.15s; }
+    .link .arrow { opacity: 0.5; transition: opacity 0.15s, transform 0.15s; color: var(--accent); }
     .link:hover .arrow { opacity: 1; transform: translateX(2px); }
 
     .link.primary {
       background: var(--accent);
       border-color: var(--accent);
       color: var(--accent-ink);
+      font-weight: 500;
     }
     .link.primary:hover {
-      background: #a6db26;
-      border-color: #a6db26;
+      background: var(--accent-hi);
+      border-color: var(--accent-hi);
     }
-    .link.primary .arrow { opacity: 0.6; }
+    .link.primary .ico, .link.primary .arrow { color: var(--accent-ink); opacity: 0.85; }
 
     .divider {
       height: 1px;
@@ -196,30 +216,33 @@
       justify-content: center;
       gap: 8px;
       padding: 14px;
-      background: var(--surface);
+      background: var(--surface-2);
       border: 1px solid var(--line);
       border-radius: var(--radius);
       color: var(--ink);
-      font-size: 13.5px;
+      font-size: 12.5px;
       font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       text-decoration: none;
       cursor: pointer;
       font-family: inherit;
       transition: background 0.15s, border-color 0.15s;
     }
     .contact button:hover, .contact a:hover {
-      background: var(--bg);
+      background: #213855;
       border-color: var(--line-hi);
     }
-    .contact .ico { width: 16px; height: 16px; }
+    .contact .ico { width: 16px; height: 16px; color: var(--accent); }
 
     .foot {
       text-align: center;
-      font-size: 11.5px;
+      font-size: 10.5px;
       color: var(--muted);
-      margin-top: 24px;
-      letter-spacing: 0.04em;
+      margin-top: 26px;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
+      opacity: 0.7;
     }
 
     .qr-backdrop {
@@ -250,9 +273,10 @@
     }
     .qr-dialog h3 {
       font-family: var(--font-display);
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 4px;
+      font-size: 22px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
     }
     .qr-dialog p { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
     .qr-canvas {
@@ -274,15 +298,17 @@
       border-radius: 10px;
       cursor: pointer;
       font-family: inherit;
-      font-weight: 600;
-      font-size: 13.5px;
+      font-weight: 500;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
     }
-    .qr-close:hover { background: #a6db26; border-color: #a6db26; }
+    .qr-close:hover { background: var(--accent-hi); border-color: var(--accent-hi); }
 
     @media (max-width: 380px) {
       main { padding: 28px 14px 40px; }
       .card { padding: 26px 18px 22px; }
-      h1 { font-size: 26px; }
+      h1 { font-size: 34px; }
       .avatar { width: 96px; height: 96px; }
     }
 
@@ -296,7 +322,8 @@
     <div class="card" id="card">
       <div class="hero">
         <img class="avatar" src="jared_crooks.jpeg" alt="Jared Crooks" width="108" height="108" />
-        <h1>Jared Crooks</h1>
+        <h1>Jared <span class="h1-last">Crooks</span></h1>
+        <div class="hero-line"></div>
         <p class="tag" id="tag">Astrophysicist turned operator — putting AI to work for science and public interest.</p>
         <span class="brand-chip" aria-hidden="true">
           <span>at Open Athena</span>
