@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Jared Crooks — links, contact, Open Athena, and Arthur Labs." />
+  <meta name="theme-color" content="#F4F2EB" />
+  <meta property="og:title" content="Jared Crooks" />
+  <meta property="og:description" content="Links, contact, Open Athena, and Arthur Labs." />
+  <meta property="og:image" content="jared_crooks.jpeg" />
+  <meta property="og:type" content="website" />
+  <title>Jared Crooks</title>
+  <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin />
+  <link href="https://fonts.cdnfonts.com/css/open-sauce-sans" rel="stylesheet" />
+  <link rel="icon" href="jared_crooks.jpeg" />
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #F4F2EB;
+      --surface: #FFFFFF;
+      --ink: #000000;
+      --muted: #737373;
+      --line: rgba(0, 0, 0, 0.1);
+      --line-hi: rgba(0, 0, 0, 0.22);
+      --accent: #B4E833;
+      --accent-ink: #000000;
+      --radius: 14px;
+      --font-display: "Open Sauce Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --font-body: "Helvetica Neue", Helvetica, "Open Sauce Sans", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { min-height: 100vh; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 85% 0%, rgba(180, 232, 51, 0.18), transparent 60%),
+        radial-gradient(ellipse 55% 45% at 10% 100%, rgba(180, 232, 51, 0.08), transparent 65%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    main {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 48px 20px 56px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 32px 24px 28px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.06);
+    }
+
+    .hero { text-align: center; }
+
+    .avatar {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      display: block;
+      margin: 0 auto 18px;
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), 0 0 0 6px rgba(180, 232, 51, 0.28);
+      object-fit: cover;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .tag {
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.5;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    .brand-chip {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      margin: 10px auto 0;
+      padding: 4px 12px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--muted);
+      width: fit-content;
+    }
+    .mode-business .brand-chip { display: inline-flex; }
+
+    .tabs {
+      display: flex;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 4px;
+      margin: 26px 0 18px;
+    }
+    .tab {
+      flex: 1;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      background: none;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      letter-spacing: 0.02em;
+      transition: color 0.2s, background 0.2s;
+    }
+    .tab[aria-selected="true"] {
+      color: var(--ink);
+      background: var(--surface);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .links { display: flex; flex-direction: column; gap: 10px; }
+
+    .link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      transition: background 0.15s, transform 0.15s, border-color 0.15s;
+    }
+    .link:hover {
+      background: var(--bg);
+      border-color: var(--line-hi);
+      transform: translateY(-1px);
+    }
+    .link .ico { width: 20px; height: 20px; flex-shrink: 0; }
+    .link .label { flex: 1; }
+    .link .arrow { opacity: 0.45; transition: opacity 0.15s, transform 0.15s; }
+    .link:hover .arrow { opacity: 1; transform: translateX(2px); }
+
+    .link.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+    .link.primary:hover {
+      background: #a6db26;
+      border-color: #a6db26;
+    }
+    .link.primary .arrow { opacity: 0.6; }
+
+    .divider {
+      height: 1px;
+      background: var(--line);
+      margin: 22px 0 18px;
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .contact button, .contact a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .contact button:hover, .contact a:hover {
+      background: var(--bg);
+      border-color: var(--line-hi);
+    }
+    .contact .ico { width: 16px; height: 16px; }
+
+    .foot {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 24px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .qr-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+    .qr-backdrop.show { display: flex; opacity: 1; }
+
+    .qr-dialog {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px 24px;
+      max-width: 300px;
+      width: 100%;
+      text-align: center;
+      color: var(--ink);
+    }
+    .qr-dialog h3 {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .qr-dialog p { font-size: 12.5px; color: var(--muted); margin-bottom: 18px; }
+    .qr-canvas {
+      background: #fff;
+      padding: 14px;
+      border-radius: 12px;
+      display: inline-block;
+      line-height: 0;
+      border: 1px solid var(--line);
+    }
+    .qr-canvas img, .qr-canvas svg { display: block; width: 200px; height: 200px; }
+    .qr-close {
+      margin-top: 18px;
+      width: 100%;
+      padding: 10px;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      color: var(--accent-ink);
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+    .qr-close:hover { background: #a6db26; border-color: #a6db26; }
+
+    @media (max-width: 380px) {
+      main { padding: 28px 14px 40px; }
+      .card { padding: 26px 18px 22px; }
+      h1 { font-size: 26px; }
+      .avatar { width: 96px; height: 96px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="card" id="card">
+      <div class="hero">
+        <img class="avatar" src="jared_crooks.jpeg" alt="Jared Crooks" width="108" height="108" />
+        <h1>Jared Crooks</h1>
+        <p class="tag" id="tag">Astrophysicist turned operator — putting AI to work for science and public interest.</p>
+        <span class="brand-chip" aria-hidden="true">
+          <span>at Open Athena</span>
+        </span>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Audience">
+        <button type="button" class="tab" role="tab" aria-selected="true" data-mode="personal">Personal</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-mode="business">Business</button>
+      </div>
+
+      <div class="section active" data-section="personal">
+        <div class="links">
+          <a class="link primary" href="https://www.linkedin.com/in/jaredcrooks/" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.59 0 4.26 2.36 4.26 5.44v6.3zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+            <span class="label">LinkedIn</span>
+            <span class="arrow">→</span>
+          </a>
+          <a class="link" href="mailto:jared.a.crooks@gmail.com">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            <span class="label">Email me</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="section" data-section="business">
+        <div class="links">
+          <a class="link primary" href="https://www.openathena.ai/" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 12l9-5M12 12v10M12 12L3 7"/></svg>
+            <span class="label">Visit Open Athena</span>
+            <span class="arrow">→</span>
+          </a>
+          <a class="link" href="https://arthurlabs.ai/" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
+            <span class="label">Visit Arthur Labs</span>
+            <span class="arrow">→</span>
+          </a>
+          <a class="link" href="https://www.linkedin.com/in/jaredcrooks/" target="_blank" rel="noopener">
+            <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.59 0 4.26 2.36 4.26 5.44v6.3zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+            <span class="label">LinkedIn</span>
+            <span class="arrow">→</span>
+          </a>
+          <a class="link" href="mailto:jared@openathena.ai">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            <span class="label">Email me</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="contact">
+        <button type="button" id="save-contact" aria-label="Save contact">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+          Save contact
+        </button>
+        <button type="button" id="show-qr" aria-label="Show QR code">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14h1M14 20h1M20 20h1"/></svg>
+          Show QR
+        </button>
+      </div>
+    </div>
+
+    <p class="foot">© 2026 Jared Crooks</p>
+  </main>
+
+  <div class="qr-backdrop" id="qr-backdrop" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+    <div class="qr-dialog">
+      <h3 id="qr-title">Scan with your phone</h3>
+      <p>Opens this page on mobile.</p>
+      <div class="qr-canvas" id="qr-canvas"></div>
+      <button type="button" class="qr-close" id="qr-close">Close</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script>
+    const TEL = '+1-682-472-7767';
+    const SITE_URL = 'https://jaredcrooks.github.io';
+
+    const taglines = {
+      personal: 'Astrophysicist turned operator — putting AI to work for science and public interest.',
+      business: 'Building AI tools and services to move impact forward.'
+    };
+
+    const card = document.getElementById('card');
+    const tabs = document.querySelectorAll('.tab');
+    const sections = document.querySelectorAll('.section');
+    const tag = document.getElementById('tag');
+
+    let currentMode = 'personal';
+    const validModes = ['personal', 'business'];
+
+    function setMode(mode, updateHash = true) {
+      if (!validModes.includes(mode)) mode = 'personal';
+      currentMode = mode;
+      tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.mode === mode ? 'true' : 'false'));
+      sections.forEach(s => s.classList.toggle('active', s.dataset.section === mode));
+      tag.textContent = taglines[mode];
+      card.classList.toggle('mode-business', mode === 'business');
+      if (updateHash && location.hash !== '#' + mode) {
+        history.replaceState(null, '', '#' + mode);
+      }
+    }
+
+    tabs.forEach(t => t.addEventListener('click', () => setMode(t.dataset.mode)));
+    window.addEventListener('hashchange', () => setMode(location.hash.slice(1), false));
+    setMode(location.hash.slice(1), false);
+
+    document.getElementById('save-contact').addEventListener('click', () => {
+      const lines = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'FN:Jared Crooks',
+        'N:Crooks;Jared;;;',
+        'ORG:Open Athena',
+        'EMAIL;TYPE=WORK:jared@openathena.ai',
+        'EMAIL;TYPE=HOME:jared.a.crooks@gmail.com',
+        'URL:https://arthurlabs.ai/',
+        'URL:https://www.openathena.ai/',
+        'URL:https://www.linkedin.com/in/jaredcrooks/',
+        'PHOTO;VALUE=URI:jared_crooks.jpeg'
+      ];
+      if (TEL) lines.push('TEL;TYPE=CELL:' + TEL);
+      lines.push('END:VCARD');
+      const vcard = lines.join('\r\n');
+      const dataUrl = 'data:text/vcard;charset=utf-8,' + encodeURIComponent(vcard);
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = 'jared-crooks.vcf';
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    });
+
+    const qrBackdrop = document.getElementById('qr-backdrop');
+    const qrCanvas = document.getElementById('qr-canvas');
+    document.getElementById('show-qr').addEventListener('click', () => {
+      if (typeof qrcode !== 'function') {
+        qrCanvas.innerHTML = '<p style="color:#000;font-size:12px;max-width:180px">QR library failed to load. Visit ' + SITE_URL + ' directly.</p>';
+        qrBackdrop.classList.add('show');
+        return;
+      }
+      try {
+        const qr = qrcode(0, 'M');
+        qr.addData(SITE_URL + '#' + currentMode);
+        qr.make();
+        qrCanvas.innerHTML = '<img src="' + qr.createDataURL(8, 4) + '" alt="QR code">';
+        qrBackdrop.classList.add('show');
+      } catch (err) {
+        qrCanvas.innerHTML = '<p style="color:#000;font-size:12px">Failed to generate QR: ' + err.message + '</p>';
+        qrBackdrop.classList.add('show');
+      }
+    });
+    const closeQr = () => qrBackdrop.classList.remove('show');
+    document.getElementById('qr-close').addEventListener('click', closeQr);
+    qrBackdrop.addEventListener('click', e => { if (e.target === qrBackdrop) closeQr(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeQr(); });
+  </script>
+</body>
+</html>
