@@ -1,0 +1,23 @@
+index.html
+  s_73311348d52222::t_2f6490c4c8fb9a 10
+  s_73311348d52222::t_9453ab92fcffea 1-9,11-14,16-297,299-422,424-463
+  s_73311348d52222::t_1a86b0a9834cd3 298
+  s_73311348d52222::t_7a010d8bcefd8f 423
+  s_73311348d52222::t_61b47213249606 15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.8",
+  "base_commit_sha": "8b596cffa0e64f3479d7667b5db4fca4f2a0b1a5",
+  "prompts": {},
+  "sessions": {
+    "s_73311348d52222": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c7861930-fcbb-41dd-b02d-c26d60a3296d",
+        "model": "claude-opus-4-7"
+      },
+      "human_author": "jkotze <jacques.kotze@gmail.com>"
+    }
+  }
+}
